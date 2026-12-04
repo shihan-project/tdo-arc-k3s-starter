@@ -16,12 +16,12 @@
 <script type="module">
   const output = document.querySelector('#backend');
   try {
-    const response = await fetch('/api/version');
+    const response = await fetch('api/version', {cache: 'no-store'});
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const {git_sha, hostname} = await response.json();
     output.textContent = `${git_sha} (pod: ${hostname})`;
-  } catch {
-    output.textContent = 'Nie udało się pobrać wersji backendu.';
+  } catch (error) {
+    output.textContent = `Backend niedostępny: ${error.message}`;
   }
 </script>
 </html>
